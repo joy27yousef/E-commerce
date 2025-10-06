@@ -1,0 +1,26 @@
+class AppRoutes {
+  //auth
+  static const String onboarding = "/onboarding";
+  static const String login = "/LoginPage";
+  static const String signUpPage = "/SignUpPage";
+  static const String forgetpass = "/ForgetPassword";
+  static const String verificationPage = "/VerificationPage";
+  static const String resetPasswordPage = "/ResetPasswordPage";
+  //base
+
+  static const String baseApp = "/BaseApp";
+  //home
+  static const String homepage = "/Homepage";
+  static const String allCategories = "/AllCategories";
+  //profile
+  static const String profilepage = "/Profilepage";
+  static const String editProfile = "/EditProfile";
+  static const String orderHistoryPage = "/OrderHistoryPage";
+  static const String orderDetailsPage = "/OrderDetailsPage";
+  static const String paymentMethodsPage = "/PaymentMethodsPage";
+  static const String addCardPage = "/AddCardPage";
+  static const String savedAdress = "/SavedAdress";
+  static const String addEditAdress = "/AddEditAdress";
+  static const String settingsPage = "/SettingsPage";
+  static const String changePasswordPage = "/ChangePasswordPage";
+}
