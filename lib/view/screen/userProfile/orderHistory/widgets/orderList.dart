@@ -3,6 +3,7 @@ import 'package:e_commerce/core/constant/AppImages.dart' show Appimages;
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class Orderlist extends StatelessWidget {
   const Orderlist({super.key});
@@ -17,7 +18,7 @@ class Orderlist extends StatelessWidget {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (context, i) => InkWell(
             onTap: () {
-              Get.toNamed(AppRoutes.orderDetailsPage);
+              context.goNamed(AppRoutes.orderDetailsPage);
             },
             borderRadius: BorderRadius.circular(20),
             child: Container(

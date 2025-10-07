@@ -1,8 +1,10 @@
+import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/data/remote/static.dart';
 import 'package:e_commerce/view/screen/allCaegories.dart';
 import 'package:e_commerce/view/widgets/titleAndViewall.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class Categories extends StatelessWidget {
   const Categories({super.key});
@@ -14,7 +16,7 @@ class Categories extends StatelessWidget {
         TitleAndViewall(
           text: 'Categories',
           onTap: () {
-            Get.to(() => const AllCategories(), id: 1);
+            context.goNamed(AppRoutes.allCategories);
           },
         ),
         SizedBox(height: 24),

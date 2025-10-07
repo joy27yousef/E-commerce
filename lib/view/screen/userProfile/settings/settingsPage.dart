@@ -5,6 +5,7 @@ import 'package:e_commerce/view/screen/userProfile/widgets/profileList.dart'
 import 'package:e_commerce/view/widgets/appBartitle.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -13,11 +14,6 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: AppbarTitle(),
-        toolbarHeight: 85,
-        automaticallyImplyLeading: false,
-      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -27,7 +23,7 @@ class SettingsPage extends StatelessWidget {
               text: 'Change Password',
               icon: Icon(Iconsax.lock),
               onTap: () {
-                Get.toNamed(AppRoutes.changePasswordPage);
+                context.goNamed(AppRoutes.changePasswordPage);
               },
               withdivider: false,
             ),

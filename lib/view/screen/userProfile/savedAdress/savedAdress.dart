@@ -11,11 +11,6 @@ class SavedAdress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: AppbarTitle(),
-        toolbarHeight: 85,
-        automaticallyImplyLeading: false,
-      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

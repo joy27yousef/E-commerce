@@ -16,11 +16,6 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 85,
-        automaticallyImplyLeading: false,
-        title: AppbarTitle(),
-      ),
       body: SingleChildScrollView(
         child: Column(
           children: [

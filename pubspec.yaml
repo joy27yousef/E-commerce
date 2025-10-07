@@ -89,6 +89,10 @@ flutter:
     - assets/images/payMethods/paypal.png
     - assets/images/payMethods/google-pay.png
     - assets/images/payMethods/apple-pay.png
+    #navigation
+    - assets/images/navigation/person.png
+    - assets/images/navigation/home.png
+    - assets/images/navigation/love.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

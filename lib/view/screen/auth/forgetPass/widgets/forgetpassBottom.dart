@@ -3,6 +3,7 @@ import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/widgets/boxText.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class ForgetpassBottom extends StatelessWidget {
   const ForgetpassBottom({super.key});
@@ -15,7 +16,7 @@ class ForgetpassBottom extends StatelessWidget {
         Boxtext(
           color: Appcolor.secondary,
           ontapfun: () {
-            Get.toNamed(AppRoutes.verificationPage);
+            context.goNamed(AppRoutes.verificationPage);
           },
           text: 'Submit',
         ),

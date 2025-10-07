@@ -3,6 +3,7 @@ import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/widgets/boxText.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class VerifyBottom extends StatelessWidget {
   const VerifyBottom({super.key});
@@ -32,7 +33,7 @@ class VerifyBottom extends StatelessWidget {
         Boxtext(
           color: Appcolor.secondary,
           ontapfun: () {
-            Get.toNamed(AppRoutes.resetPasswordPage);
+            context.goNamed(AppRoutes.resetPasswordPage);
           },
           text: 'Submit',
         ),

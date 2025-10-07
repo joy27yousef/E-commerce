@@ -23,4 +23,10 @@ class AppRoutes {
   static const String addEditAdress = "/AddEditAdress";
   static const String settingsPage = "/SettingsPage";
   static const String changePasswordPage = "/ChangePasswordPage";
+  //FavoritesPage
+  static const String favoritesPage = "/FavoritesPage";
+  //FavoritesPage
+  static const String notificationPage = "/NotificationPage";
+  //CartPage
+  static const String cartPage = "/CartPage";
 }

@@ -19,25 +19,26 @@ void main() async {
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
+  Initialbinding().dependencies();
   runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  @override
   Widget build(BuildContext context) {
     final localCtrl = Get.put(localController());
 
     return Obx(() {
-      final isArabic = (localCtrl.language.value.languageCode) == 'ar';
-      return GetMaterialApp(
+      final isArabic = localCtrl.language.value.languageCode == 'ar';
+      return MaterialApp.router(
         locale: localCtrl.language.value,
-        getPages: routes,
         debugShowCheckedModeBanner: false,
         theme: isArabic ? arabicTheme : englishTheme,
-
-        initialBinding: Initialbinding(),
         title: 'E_commerce',
+        routerConfig: router,
+
         builder: (context, child) {
           return MediaQuery(
             data: MediaQuery.of(

@@ -3,6 +3,7 @@ import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/screen/userProfile/widgets/profileList.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
 class ProfileOptions extends StatelessWidget {
@@ -21,7 +22,7 @@ class ProfileOptions extends StatelessWidget {
             weight: 1,
           ),
           onTap: () {
-            Get.toNamed(AppRoutes.editProfile);
+            context.goNamed(AppRoutes.editProfile);
           },
         ),
         ProfileList(
@@ -33,7 +34,7 @@ class ProfileOptions extends StatelessWidget {
             weight: 1,
           ),
           onTap: () {
-            Get.toNamed(AppRoutes.orderHistoryPage);
+            context.goNamed(AppRoutes.orderHistoryPage);
           },
         ),
 
@@ -46,14 +47,14 @@ class ProfileOptions extends StatelessWidget {
             weight: 1,
           ),
           onTap: () {
-            Get.toNamed(AppRoutes.paymentMethodsPage);
+            context.goNamed(AppRoutes.paymentMethodsPage);
           },
         ),
         ProfileList(
           text: 'Saved Addresses',
           icon: Icon(Iconsax.map_1, color: Appcolor.black, size: 25, weight: 1),
           onTap: () {
-            Get.toNamed(AppRoutes.savedAdress);
+            context.goNamed(AppRoutes.savedAdress);
           },
         ),
         ProfileList(
@@ -65,7 +66,7 @@ class ProfileOptions extends StatelessWidget {
             weight: 1,
           ),
           onTap: () {
-            Get.toNamed(AppRoutes.settingsPage);
+            context.goNamed(AppRoutes.settingsPage);
           },
         ),
         ProfileList(
