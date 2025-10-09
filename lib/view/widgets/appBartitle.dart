@@ -1,5 +1,8 @@
+import 'package:e_commerce/core/constant/AppColor.dart';
+import 'package:e_commerce/core/constant/AppFont.dart';
 import 'package:e_commerce/core/constant/AppImages.dart';
 import 'package:flutter/material.dart';
+import 'package:iconsax/iconsax.dart';
 
 class AppbarTitle extends StatelessWidget {
   const AppbarTitle({super.key});
@@ -22,7 +25,14 @@ class AppbarTitle extends StatelessWidget {
                 hintText: 'Search for products ...',
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(vertical: 10),
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: Icon(Iconsax.search_normal),
+                prefixIconColor: Appcolor.darkGray,
+                hintStyle: TextStyle(
+                  fontFamily: AppFonts.inter,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w300,
+                  color: Appcolor.darkGray,
+                ),
               ),
             ),
           ),

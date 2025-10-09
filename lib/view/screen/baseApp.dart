@@ -1,7 +1,6 @@
 import 'package:e_commerce/core/constant/AppFont.dart';
 import 'package:e_commerce/view/widgets/appBartitle.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:e_commerce/core/constant/AppColor.dart';
@@ -41,10 +40,7 @@ class BaseApp extends StatelessWidget {
         elevation: 5,
         iconSize: 26,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(FontAwesomeIcons.home),
-            label: "Home",
-          ),
+          BottomNavigationBarItem(icon: Icon(Iconsax.home), label: "Home"),
           BottomNavigationBarItem(
             icon: Icon(Iconsax.heart),
             label: "Favorites",

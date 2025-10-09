@@ -1,14 +1,10 @@
-import 'package:e_commerce/core/constant/AppColor.dart';
-import 'package:e_commerce/core/constant/AppImages.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/widgets/orderdetailsTitle.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/widgets/orderdetaiksTable.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/widgets/orderdetailsSummary.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/widgets/orderdetailsList.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/widgets/ordertdetailsAdress.dart';
 import 'package:e_commerce/view/widgets/appBartitle.dart';
-import 'package:e_commerce/view/widgets/leadingBack.dart';
 import 'package:flutter/material.dart';
-import 'package:iconsax/iconsax.dart';
 
 class OrderDetailsPage extends StatelessWidget {
   const OrderDetailsPage({super.key});

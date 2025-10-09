@@ -32,10 +32,17 @@ class ProfileList extends StatelessWidget {
           ),
           trailing: InkWell(
             onTap: onTap,
-            child: Icon(
-              Icons.arrow_forward_ios,
-              size: 16,
-              color: Appcolor.greyLight,
+            borderRadius: BorderRadius.circular(20),
+            child: SizedBox(
+              height: 40,
+              width: 40,
+              child: Center(
+                child: Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: Appcolor.greyLight,
+                ),
+              ),
             ),
           ),
         ),

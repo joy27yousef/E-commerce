@@ -24,4 +24,7 @@ class Appimages {
   static const String paypal = "assets/images/payMethods/paypal.png";
   static const String googlepay = "assets/images/payMethods/google-pay.png";
   static const String applepay = "assets/images/payMethods/apple-pay.png";
+  static const String about2 = "assets/images/profile/about1.png";
+  static const String about1 = "assets/images/profile/about.png";
+  static const String team = "assets/images/profile/team.png";
 }

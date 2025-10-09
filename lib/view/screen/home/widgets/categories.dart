@@ -1,9 +1,7 @@
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/data/remote/static.dart';
-import 'package:e_commerce/view/screen/allCaegories.dart';
 import 'package:e_commerce/view/widgets/titleAndViewall.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 class Categories extends StatelessWidget {
@@ -30,7 +28,7 @@ class Categories extends StatelessWidget {
             itemBuilder: (context, i) => Container(
               height: 92,
               width: 72,
-              margin: EdgeInsets.only(right: 16),
+              margin: EdgeInsets.only(right: 8),
               child: Column(
                 children: [
                   Container(
@@ -49,7 +47,9 @@ class Categories extends StatelessWidget {
                     categoryName[i],
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.bodySmall,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall!.copyWith(fontSize: 12),
                   ),
                 ],
               ),

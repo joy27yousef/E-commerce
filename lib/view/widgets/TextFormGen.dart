@@ -5,14 +5,18 @@ class TextFormGen extends StatelessWidget {
   final String hint;
   final String lable;
   final Icon? iconform;
+  final bool? fillcolor;
   final TextInputType typekey;
+  final bool isMessage;
 
   const TextFormGen({
     super.key,
     required this.hint,
     required this.lable,
     this.iconform,
+    this.fillcolor,
     required this.typekey,
+    this.isMessage = false,
   });
 
   @override
@@ -20,9 +24,22 @@ class TextFormGen extends StatelessWidget {
     return TextFormField(
       keyboardType: typekey,
       cursorColor: Appcolor.mainLight,
+      minLines: isMessage ? 6 : 1,
+      maxLines: isMessage ? 10 : 1,
       decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: Theme.of(context).textTheme.bodyMedium!,
+        filled: true,
+        fillColor: fillcolor == null
+            ? Appcolor.background
+            : Colors.grey.shade100,
+
+        // 👇 هذا هو التغيير الأساسي
+        hintText: lable, // الليبل نفسه يصير hint داخل الحقل
+        hintStyle: TextStyle(
+          color: Appcolor.greyLight,
+          fontSize: 16,
+          fontWeight: FontWeight.w400,
+        ),
+
         focusColor: Appcolor.mainLight,
 
         suffixIcon: iconform != null
@@ -34,7 +51,10 @@ class TextFormGen extends StatelessWidget {
 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: BorderSide(color: Appcolor.greyLight, width: 0.5),
+          borderSide: BorderSide(
+            color: fillcolor == null ? Appcolor.greyLight : Appcolor.background,
+            width: 0.5,
+          ),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
@@ -43,17 +63,6 @@ class TextFormGen extends StatelessWidget {
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
           borderSide: BorderSide(color: Appcolor.darkBlue, width: 1),
-        ),
-        label: Container(
-          margin: const EdgeInsets.all(10),
-          child: Text(
-            lable,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w400,
-              color: Appcolor.greyLight,
-            ),
-          ),
         ),
       ),
     );

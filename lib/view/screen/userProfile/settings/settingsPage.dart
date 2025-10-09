@@ -1,10 +1,7 @@
-import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/screen/userProfile/widgets/profileList.dart'
     show ProfileList;
-import 'package:e_commerce/view/widgets/appBartitle.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -15,10 +12,11 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            SizedBox(height: 15),
             ProfileList(
               text: 'Change Password',
               icon: Icon(Iconsax.lock),
@@ -31,14 +29,18 @@ class SettingsPage extends StatelessWidget {
             ProfileList(
               text: 'Change Email',
               icon: Icon(Iconsax.edit),
-              onTap: () {},
+              onTap: () {
+                context.goNamed(AppRoutes.changeemailPage);
+              },
               withdivider: false,
             ),
 
             ProfileList(
               text: 'Change Language',
               icon: Icon(Iconsax.language_square),
-              onTap: () {},
+              onTap: () {
+                context.goNamed(AppRoutes.changeLanguage);
+              },
               withdivider: false,
             ),
             ListTile(

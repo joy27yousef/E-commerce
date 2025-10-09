@@ -1,50 +1,5 @@
-// import 'package:e_commerce/core/constant/AppRoutes.dart';
-// import 'package:e_commerce/view/screen/auth/Verification/VerificationPage.dart';
-// import 'package:e_commerce/view/screen/auth/forgetPass/forgetPassword.dart';
-// import 'package:e_commerce/view/screen/auth/login/loginPage.dart';
-// import 'package:e_commerce/view/screen/auth/resetPass/resetPass.dart';
-// import 'package:e_commerce/view/screen/auth/signUp/signUpPage.dart';
-// import 'package:e_commerce/view/screen/baseApp.dart';
-// import 'package:e_commerce/view/screen/allCaegories.dart';
-// import 'package:e_commerce/view/screen/userProfile/editProfile/editProfilePage.dart';
-// import 'package:e_commerce/view/screen/home/homePage.dart';
-// import 'package:e_commerce/view/screen/userProfile/orderHistory/orderDetails/orderDetailsPage.dart';
-// import 'package:e_commerce/view/screen/userProfile/orderHistory/orderHistoryPage.dart';
-// import 'package:e_commerce/view/screen/userProfile/paymentMethods/addCard/addCardPage.dart';
-// import 'package:e_commerce/view/screen/userProfile/paymentMethods/paymentMethodsPage.dart';
-// import 'package:e_commerce/view/screen/userProfile/profilePage.dart';
-// import 'package:e_commerce/view/screen/userProfile/savedAdress/add&editAdress/addEditAdress.dart';
-// import 'package:e_commerce/view/screen/userProfile/savedAdress/savedAdress.dart';
-// import 'package:e_commerce/view/screen/userProfile/settings/changPassword/changePasswordPage.dart';
-// import 'package:e_commerce/view/screen/userProfile/settings/settingsPage.dart';
-// import 'package:get/get_navigation/src/routes/get_route.dart';
-
-// List<GetPage<dynamic>>? routes = [
-//   //Auth
-//   GetPage(name: '/', page: () => LoginPage()),
-//   GetPage(name: AppRoutes.signUpPage, page: () => SignUpPage()),
-//   GetPage(name: AppRoutes.login, page: () => LoginPage()),
-//   GetPage(name: AppRoutes.forgetpass, page: () => ForgetPassword()),
-//   GetPage(name: AppRoutes.verificationPage, page: () => VerificationPage()),
-//   GetPage(name: AppRoutes.resetPasswordPage, page: () => ResetPasswordPage()),
-//   //base
-//   GetPage(name: AppRoutes.baseApp, page: () => BaseApp()),
-//   //home
-//   GetPage(name: AppRoutes.homepage, page: () => HomePage()),
-//   GetPage(name: AppRoutes.allCategories, page: () => AllCategories()),
-//   //profile
-//   GetPage(name: AppRoutes.profilepage, page: () => ProfilePage()),
-//   GetPage(name: AppRoutes.editProfile, page: () => EditProfile()),
-//   GetPage(name: AppRoutes.orderHistoryPage, page: () => OrderHistoryPage()),
-//   GetPage(name: AppRoutes.orderDetailsPage, page: () => OrderDetailsPage()),
-//   GetPage(name: AppRoutes.paymentMethodsPage, page: () => PaymentMethodsPage()),
-//   GetPage(name: AppRoutes.addCardPage, page: () => AddCardPage()),
-//   GetPage(name: AppRoutes.savedAdress, page: () => SavedAdress()),
-//   GetPage(name: AppRoutes.addEditAdress, page: () => AddEditAdress()),
-//   GetPage(name: AppRoutes.settingsPage, page: () => SettingsPage()),
-//   GetPage(name: AppRoutes.changePasswordPage, page: () => ChangePasswordPage()),
-// ];import 'package:go_router/go_router.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
+import 'package:e_commerce/core/function/rtolPage.dart';
 import 'package:e_commerce/view/screen/baseApp.dart';
 import 'package:e_commerce/view/screen/auth/login/loginPage.dart';
 import 'package:e_commerce/view/screen/auth/signUp/signUpPage.dart';
@@ -54,8 +9,12 @@ import 'package:e_commerce/view/screen/auth/resetPass/resetPass.dart';
 import 'package:e_commerce/view/screen/cart/cartPage.dart';
 import 'package:e_commerce/view/screen/favorites/favoritesPage.dart';
 import 'package:e_commerce/view/screen/home/homePage.dart';
-import 'package:e_commerce/view/screen/allCaegories.dart';
+import 'package:e_commerce/view/screen/home/allcatigory/allCaegories.dart';
 import 'package:e_commerce/view/screen/notification/notificationPage.dart';
+import 'package:e_commerce/view/screen/userProfile/aboutUs/aboutUsPage.dart';
+import 'package:e_commerce/view/screen/userProfile/contactUs/contactUsPage.dart';
+import 'package:e_commerce/view/screen/userProfile/faq/faqPage.dart';
+import 'package:e_commerce/view/screen/userProfile/privacyPolicy/privacyPolicyPage.dart';
 import 'package:e_commerce/view/screen/userProfile/profilePage.dart';
 import 'package:e_commerce/view/screen/userProfile/editProfile/editProfilePage.dart';
 import 'package:e_commerce/view/screen/userProfile/orderHistory/orderHistoryPage.dart';
@@ -64,39 +23,42 @@ import 'package:e_commerce/view/screen/userProfile/paymentMethods/paymentMethods
 import 'package:e_commerce/view/screen/userProfile/paymentMethods/addCard/addCardPage.dart';
 import 'package:e_commerce/view/screen/userProfile/savedAdress/savedAdress.dart';
 import 'package:e_commerce/view/screen/userProfile/savedAdress/add&editAdress/addEditAdress.dart';
+import 'package:e_commerce/view/screen/userProfile/settings/changeEmail/changeEmailPage.dart';
+import 'package:e_commerce/view/screen/userProfile/settings/changelanguage/changeLanguage.dart';
 import 'package:e_commerce/view/screen/userProfile/settings/settingsPage.dart';
 import 'package:e_commerce/view/screen/userProfile/settings/changPassword/changePasswordPage.dart';
 import 'package:go_router/go_router.dart';
 
 final GoRouter router = GoRouter(
   initialLocation: AppRoutes.login,
-  
   routes: [
     // Auth routes
     GoRoute(
       name: 'login',
       path: AppRoutes.login,
-      builder: (context, state) => LoginPage(),
+      pageBuilder: (context, state) => rightToLeftPage(LoginPage(), state),
     ),
     GoRoute(
       name: 'signup',
       path: AppRoutes.signUpPage,
-      builder: (context, state) => SignUpPage(),
+      pageBuilder: (context, state) => rightToLeftPage(SignUpPage(), state),
     ),
     GoRoute(
       name: 'forgetPass',
       path: AppRoutes.forgetpass,
-      builder: (context, state) => ForgetPassword(),
+      pageBuilder: (context, state) => rightToLeftPage(ForgetPassword(), state),
     ),
     GoRoute(
       name: 'verification',
       path: AppRoutes.verificationPage,
-      builder: (context, state) => VerificationPage(),
+      pageBuilder: (context, state) =>
+          rightToLeftPage(VerificationPage(), state),
     ),
     GoRoute(
       name: 'resetPassword',
       path: AppRoutes.resetPasswordPage,
-      builder: (context, state) => ResetPasswordPage(),
+      pageBuilder: (context, state) =>
+          rightToLeftPage(ResetPasswordPage(), state),
     ),
 
     // BaseApp with tabs
@@ -110,12 +72,14 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppRoutes.homepage,
               path: AppRoutes.homepage,
-              builder: (context, state) => HomePage(),
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(HomePage(), state),
               routes: [
                 GoRoute(
                   name: AppRoutes.allCategories,
                   path: AppRoutes.allCategories,
-                  builder: (context, state) => const AllCategories(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const AllCategories(), state),
                 ),
               ],
             ),
@@ -127,7 +91,8 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppRoutes.favoritesPage,
               path: AppRoutes.favoritesPage,
-              builder: (context, state) => FavoritesPage(),
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(FavoritesPage(), state),
             ),
           ],
         ),
@@ -137,7 +102,8 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppRoutes.notificationPage,
               path: AppRoutes.notificationPage,
-              builder: (context, state) => const NotificationPage(),
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(const NotificationPage(), state),
             ),
           ],
         ),
@@ -147,62 +113,106 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppRoutes.profilepage,
               path: AppRoutes.profilepage,
-              builder: (context, state) => ProfilePage(),
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(ProfilePage(), state),
               routes: [
                 GoRoute(
                   name: AppRoutes.editProfile,
                   path: 'edit-profile',
-                  builder: (context, state) => const EditProfile(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const EditProfile(), state),
                 ),
                 GoRoute(
                   name: AppRoutes.orderHistoryPage,
                   path: 'order-history',
-                  builder: (context, state) => const OrderHistoryPage(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const OrderHistoryPage(), state),
                   routes: [
                     GoRoute(
                       name: AppRoutes.orderDetailsPage,
                       path: 'order-details',
-                      builder: (context, state) => const OrderDetailsPage(),
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const OrderDetailsPage(), state),
                     ),
                   ],
                 ),
-
                 GoRoute(
                   name: AppRoutes.paymentMethodsPage,
                   path: 'payment-methods',
-                  builder: (context, state) => const PaymentMethodsPage(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const PaymentMethodsPage(), state),
                   routes: [
                     GoRoute(
                       name: AppRoutes.addCardPage,
                       path: 'add-card',
-                      builder: (context, state) => const AddCardPage(),
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const AddCardPage(), state),
                     ),
                   ],
                 ),
-
                 GoRoute(
                   name: AppRoutes.savedAdress,
                   path: 'saved-address',
-                  builder: (context, state) => const SavedAdress(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const SavedAdress(), state),
                   routes: [
                     GoRoute(
                       name: AppRoutes.addEditAdress,
                       path: 'add-edit-address',
-                      builder: (context, state) => const AddEditAdress(),
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const AddEditAdress(), state),
                     ),
                   ],
                 ),
                 GoRoute(
                   name: AppRoutes.settingsPage,
                   path: 'settings',
-                  builder: (context, state) => const SettingsPage(),
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const SettingsPage(), state),
                   routes: [
                     GoRoute(
                       name: AppRoutes.changePasswordPage,
                       path: 'change-password',
-                      builder: (context, state) => const ChangePasswordPage(),
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const ChangePasswordPage(), state),
+                    ),
+                    GoRoute(
+                      name: AppRoutes.changeemailPage,
+                      path: 'change-email',
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const ChangeemailPage(), state),
+                    ),
+                    GoRoute(
+                      name: AppRoutes.changeLanguage,
+                      path: 'change-language',
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(const ChangeLanguage(), state),
                     ),
                   ],
+                ),
+                GoRoute(
+                  name: AppRoutes.aboutusPage,
+                  path: 'aboutus',
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const AboutusPage(), state),
+                ),
+                GoRoute(
+                  name: AppRoutes.privacyPolicyPage,
+                  path: 'PrivacyPolicyPage',
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const PrivacyPolicyPage(), state),
+                ),
+                GoRoute(
+                  name: AppRoutes.faqPage,
+                  path: 'FaqPage',
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(const FaqPage(), state),
+                ),
+                GoRoute(
+                  name: AppRoutes.contactusPage,
+                  path: 'ContactusPage',
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(ContactusPage(), state),
                 ),
               ],
             ),
@@ -214,7 +224,8 @@ final GoRouter router = GoRouter(
             GoRoute(
               name: AppRoutes.cartPage,
               path: AppRoutes.cartPage,
-              builder: (context, state) => const CartPage(),
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(const CartPage(), state),
             ),
           ],
         ),

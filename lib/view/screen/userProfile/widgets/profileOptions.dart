@@ -2,7 +2,6 @@ import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/screen/userProfile/widgets/profileList.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -77,7 +76,9 @@ class ProfileOptions extends StatelessWidget {
             size: 25,
             weight: 1,
           ),
-          onTap: () {},
+          onTap: () {
+            context.goNamed(AppRoutes.aboutusPage);
+          },
         ),
         ProfileList(
           text: 'Privacy & Policy',
@@ -87,7 +88,9 @@ class ProfileOptions extends StatelessWidget {
             size: 25,
             weight: 1,
           ),
-          onTap: () {},
+          onTap: () {
+            context.goNamed(AppRoutes.privacyPolicyPage);
+          },
         ),
         ProfileList(
           text: 'FAQs',
@@ -97,7 +100,9 @@ class ProfileOptions extends StatelessWidget {
             size: 25,
             weight: 1,
           ),
-          onTap: () {},
+          onTap: () {
+            context.goNamed(AppRoutes.faqPage);
+          },
         ),
         ProfileList(
           text: 'Contact Us',
@@ -107,7 +112,9 @@ class ProfileOptions extends StatelessWidget {
             size: 25,
             weight: 1,
           ),
-          onTap: () {},
+          onTap: () {
+            context.goNamed(AppRoutes.contactusPage);
+          },
         ),
         ListTile(
           minTileHeight: 70,

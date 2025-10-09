@@ -13,7 +13,7 @@ class TitleAndViewall extends StatelessWidget {
       children: [
         Text(
           text,
-          style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 16),
+          style: Theme.of(context).textTheme.titleLarge!.copyWith(fontSize: 14),
         ),
         InkWell(
           borderRadius: BorderRadius.all(Radius.circular(20)),
@@ -21,7 +21,7 @@ class TitleAndViewall extends StatelessWidget {
           child: Text(
             'View All',
             style: Theme.of(context).textTheme.titleLarge!.copyWith(
-              fontSize: 14,
+              fontSize: 12,
               color: Appcolor.shadeBlue,
             ),
           ),

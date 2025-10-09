@@ -1,9 +1,10 @@
 import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
-import 'package:e_commerce/view/widgets/appBartitle.dart';
+import 'package:e_commerce/view/screen/userProfile/savedAdress/widgets/adress.dart';
 import 'package:e_commerce/view/widgets/boxText.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class SavedAdress extends StatelessWidget {
   const SavedAdress({super.key});
@@ -16,90 +17,12 @@ class SavedAdress extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: 35,
-              width: 80,
-              decoration: BoxDecoration(
-                color: Appcolor.mainLight,
-                borderRadius: BorderRadius.circular(50),
-              ),
-              child: Center(
-                child: Text(
-                  'Default',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall!.copyWith(color: Colors.white),
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
+            Expanded(child: SingleChildScrollView(child: Adress())),
 
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Home',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    '5799 58.. Street exit 8',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16,
-                      color: Appcolor.darkGray,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Germany',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16,
-                      color: Appcolor.darkGray,
-                    ),
-                  ),
-                  SizedBox(height: 20),
-                  Divider(color: Appcolor.greyLight),
-                  SizedBox(height: 20),
-                  Text(
-                    'Home',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 16,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    '5799 58.. Street exit 8',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16,
-                      color: Appcolor.darkGray,
-                    ),
-                  ),
-                  SizedBox(height: 4),
-                  Text(
-                    'Germany',
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 16,
-                      color: Appcolor.darkGray,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 20),
             Boxtext(
               color: Appcolor.mainLight,
               ontapfun: () {
-                Get.toNamed(AppRoutes.addEditAdress);
+                context.goNamed(AppRoutes.addEditAdress);
               },
               text: 'Add New Addresses',
             ),
