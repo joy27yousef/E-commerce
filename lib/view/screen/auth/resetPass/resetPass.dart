@@ -11,7 +11,12 @@ class ResetPasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading:LeadingBack(color: Appcolor.greyLight)),
+      appBar: AppBar(
+        leading: LeadingBack(color: Appcolor.greyLight),
+        scrolledUnderElevation: 0,
+        toolbarHeight: 40,
+        backgroundColor: Appcolor.background,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: ListView(

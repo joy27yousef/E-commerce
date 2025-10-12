@@ -16,7 +16,7 @@ class BaseApp extends StatelessWidget {
       appBar: AppBar(
         title: AppbarTitle(),
         toolbarHeight: 85,
-        // automaticallyImplyLeading: false,
+        automaticallyImplyLeading: false,
       ),
       backgroundColor: Appcolor.background,
       body: navigationShell,

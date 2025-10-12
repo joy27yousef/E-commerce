@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class LeadingBack extends StatelessWidget {
   final Color color;
@@ -10,7 +10,7 @@ class LeadingBack extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.all(Radius.circular(15)),
       child: Icon(Icons.arrow_back_ios_new_rounded, color: color),
-      onTap: () => Get.back(),
+      onTap: () => context.pop(),
     );
   }
 }

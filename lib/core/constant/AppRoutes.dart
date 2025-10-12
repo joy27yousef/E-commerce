@@ -7,11 +7,16 @@ class AppRoutes {
   static const String verificationPage = "/VerificationPage";
   static const String resetPasswordPage = "/ResetPasswordPage";
   //base
-
   static const String baseApp = "/BaseApp";
+  //search
+  static const String searchPage = "/searchPage";
+  //product
+  static const String productPage = "/ProductPage";
+
   //home
   static const String homepage = "/Homepage";
   static const String allCategories = "/AllCategories";
+  static const String mainCat = "/MainCat";
   //profile
   static const String profilepage = "/Profilepage";
   static const String editProfile = "/EditProfile";
@@ -35,4 +40,7 @@ class AppRoutes {
   static const String notificationPage = "/NotificationPage";
   //CartPage
   static const String cartPage = "/CartPage";
+  static const String checkoutPage = "/CheckoutPage";
+  static const String shippingPage = "/ShippingPage";
+  static const String paymentPage = "/PaymentPage";
 }

@@ -11,7 +11,12 @@ class ForgetPassword extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(leading: LeadingBack(color: Appcolor.greyLight)),
+      appBar: AppBar(
+        leading: LeadingBack(color: Appcolor.greyLight),
+        backgroundColor: Appcolor.background,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 40,
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: ListView(

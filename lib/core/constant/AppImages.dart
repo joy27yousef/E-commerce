@@ -1,6 +1,8 @@
 class Appimages {
   //auth
   static const String google = "assets/images/google.png";
+  static const String search = "assets/images/search.png";
+  static const String filter = "assets/images/filter.png";
   static const String facebook = "assets/images/facebook.png";
   static const String login1 = "assets/images/auth/login 1.png";
   static const String login2 = "assets/images/auth/login 2.png";
@@ -27,4 +29,12 @@ class Appimages {
   static const String about2 = "assets/images/profile/about1.png";
   static const String about1 = "assets/images/profile/about.png";
   static const String team = "assets/images/profile/team.png";
+  //cart
+  static const String cart1 = "assets/images/cart/cart1.png";
+  static const String cart2 = "assets/images/cart/cart2.png";
+  static const String cart3 = "assets/images/cart/cart3.png";
+  static const String cart4 = "assets/images/cart/cart4.png";
+  static const String cart5 = "assets/images/cart/cart5.png";
+  static const String cart6 = "assets/images/cart/cart6.png";
+  static const String coupon = "assets/images/cart/coupon.png";
 }

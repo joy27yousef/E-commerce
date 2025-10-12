@@ -14,7 +14,7 @@ class EditProfile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: ListView(
           children: [
-            EditeUserImage(), // Email
+            EditeUserImage(),
             EditProfileOptions(),
             Boxtext(
               color: Appcolor.secondary,
@@ -22,7 +22,7 @@ class EditProfile extends StatelessWidget {
               text: 'Save Changes',
             ),
             SizedBox(height: 20),
-          ],
+          ]
         ),
       ),
     );

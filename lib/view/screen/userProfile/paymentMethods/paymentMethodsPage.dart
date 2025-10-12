@@ -22,7 +22,6 @@ class PaymentMethodsPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Cards(),
-
               Boxtext(
                 color: Appcolor.mainLight,
                 ontapfun: () {

@@ -1,9 +1,11 @@
 import 'package:e_commerce/core/constant/AppColor.dart';
-import 'package:e_commerce/core/constant/AppRoutes.dart' show AppRoutes;
+import 'package:e_commerce/core/constant/AppRoutes.dart'
+    show AppRoutes, baseApp;
 import 'package:e_commerce/view/widgets/TextFormGen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:go_router/go_router.dart';
 
 class LoginInputs extends StatelessWidget {
   const LoginInputs({super.key});
@@ -40,7 +42,7 @@ class LoginInputs extends StatelessWidget {
           children: [
             SizedBox(),
             InkWell(
-              onTap: () => Get.toNamed(AppRoutes.forgetpass),
+              onTap: () => context.pushNamed(AppRoutes.forgetpass),
               child: Text(
                 'Forget Password?',
                 style: Theme.of(context).textTheme.titleLarge!.copyWith(

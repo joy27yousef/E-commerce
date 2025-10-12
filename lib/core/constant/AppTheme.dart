@@ -7,6 +7,8 @@ ThemeData englishTheme = ThemeData(
   appBarTheme: AppBarTheme(
     backgroundColor: Appcolor.darkBlue,
     elevation: 0,
+    scrolledUnderElevation: 0,
+
     toolbarHeight: 85,
     titleTextStyle: TextStyle(
       color: Colors.white,

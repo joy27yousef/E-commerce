@@ -29,29 +29,35 @@ class Categories extends StatelessWidget {
               height: 92,
               width: 72,
               margin: EdgeInsets.only(right: 8),
-              child: Column(
-                children: [
-                  Container(
-                    width: 64,
-                    height: 64,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(categoryImage[i]),
+              child: InkWell(
+                onTap: () {
+                  context.goNamed(AppRoutes.mainCat);
+                },
+                borderRadius: BorderRadius.circular(10),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.all(Radius.circular(8)),
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: AssetImage(categoryImage[i]),
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(height: 11),
-                  Text(
-                    categoryName[i],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.bodySmall!.copyWith(fontSize: 12),
-                  ),
-                ],
+                    SizedBox(height: 11),
+                    Text(
+                      categoryName[i],
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodySmall!.copyWith(fontSize: 12),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

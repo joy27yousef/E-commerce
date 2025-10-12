@@ -7,10 +7,16 @@ import 'package:e_commerce/view/screen/auth/forgetPass/forgetPassword.dart';
 import 'package:e_commerce/view/screen/auth/Verification/VerificationPage.dart';
 import 'package:e_commerce/view/screen/auth/resetPass/resetPass.dart';
 import 'package:e_commerce/view/screen/cart/cartPage.dart';
+import 'package:e_commerce/view/screen/cart/checkout/payment/paymentPage.dart';
+import 'package:e_commerce/view/screen/cart/checkout/personalInfo/checkoutPersonalDetails.dart';
+import 'package:e_commerce/view/screen/cart/checkout/shippingPage/ShippingPage.dart';
 import 'package:e_commerce/view/screen/favorites/favoritesPage.dart';
 import 'package:e_commerce/view/screen/home/homePage.dart';
 import 'package:e_commerce/view/screen/home/allcatigory/allCaegories.dart';
 import 'package:e_commerce/view/screen/notification/notificationPage.dart';
+import 'package:e_commerce/view/screen/home/mainCat/mainCat.dart';
+import 'package:e_commerce/view/screen/product/productPage.dart';
+import 'package:e_commerce/view/screen/searchPage/searchPage.dart';
 import 'package:e_commerce/view/screen/userProfile/aboutUs/aboutUsPage.dart';
 import 'package:e_commerce/view/screen/userProfile/contactUs/contactUsPage.dart';
 import 'package:e_commerce/view/screen/userProfile/faq/faqPage.dart';
@@ -34,31 +40,42 @@ final GoRouter router = GoRouter(
   routes: [
     // Auth routes
     GoRoute(
-      name: 'login',
+      name: AppRoutes.login,
       path: AppRoutes.login,
       pageBuilder: (context, state) => rightToLeftPage(LoginPage(), state),
     ),
     GoRoute(
-      name: 'signup',
+      name: AppRoutes.signUpPage,
       path: AppRoutes.signUpPage,
       pageBuilder: (context, state) => rightToLeftPage(SignUpPage(), state),
     ),
     GoRoute(
-      name: 'forgetPass',
+      name: AppRoutes.forgetpass,
       path: AppRoutes.forgetpass,
       pageBuilder: (context, state) => rightToLeftPage(ForgetPassword(), state),
+      routes: [
+        GoRoute(
+          name: AppRoutes.verificationPage,
+          path: AppRoutes.verificationPage,
+          pageBuilder: (context, state) =>
+              rightToLeftPage(VerificationPage(), state),
+          routes: [
+            GoRoute(
+              name: AppRoutes.resetPasswordPage,
+              path: AppRoutes.resetPasswordPage,
+              pageBuilder: (context, state) =>
+                  rightToLeftPage(ResetPasswordPage(), state),
+            ),
+          ],
+        ),
+      ],
     ),
+
     GoRoute(
-      name: 'verification',
-      path: AppRoutes.verificationPage,
+      name: AppRoutes.searchPage,
+      path: AppRoutes.searchPage,
       pageBuilder: (context, state) =>
-          rightToLeftPage(VerificationPage(), state),
-    ),
-    GoRoute(
-      name: 'resetPassword',
-      path: AppRoutes.resetPasswordPage,
-      pageBuilder: (context, state) =>
-          rightToLeftPage(ResetPasswordPage(), state),
+          rightToLeftPage(const SearchPage(), state),
     ),
 
     // BaseApp with tabs
@@ -76,10 +93,30 @@ final GoRouter router = GoRouter(
                   rightToLeftPage(HomePage(), state),
               routes: [
                 GoRoute(
+                  name: AppRoutes.mainCat,
+                  path: AppRoutes.mainCat,
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(MainCat(), state),
+                ),
+                GoRoute(
+                  name: AppRoutes.productPage,
+                  path: AppRoutes.productPage,
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(ProductPage(), state),
+                ),
+                GoRoute(
                   name: AppRoutes.allCategories,
                   path: AppRoutes.allCategories,
                   pageBuilder: (context, state) =>
                       rightToLeftPage(const AllCategories(), state),
+                  routes: [
+                    GoRoute(
+                      name: 'product',
+                      path: AppRoutes.mainCat,
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(MainCat(), state),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -226,6 +263,30 @@ final GoRouter router = GoRouter(
               path: AppRoutes.cartPage,
               pageBuilder: (context, state) =>
                   rightToLeftPage(const CartPage(), state),
+              routes: [
+                GoRoute(
+                  name: AppRoutes.checkoutPage,
+                  path: 'Checkout',
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(CheckoutPersonalDetails(), state),
+                  routes: [
+                    GoRoute(
+                      name: AppRoutes.shippingPage,
+                      path: 'Shipping',
+                      pageBuilder: (context, state) =>
+                          rightToLeftPage(ShippingPage(), state),
+                      routes: [
+                        GoRoute(
+                          name: AppRoutes.paymentPage,
+                          path: 'Shipping',
+                          pageBuilder: (context, state) =>
+                              rightToLeftPage(PaymentPage(), state),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),

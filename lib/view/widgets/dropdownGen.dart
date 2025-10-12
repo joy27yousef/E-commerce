@@ -6,6 +6,7 @@ class DropdownGen extends StatelessWidget {
   final List<String> items;
   final Icon? iconform;
   final String? selectedValue;
+  final Color? color;
   final void Function(String?) onChanged;
 
   const DropdownGen({
@@ -16,6 +17,7 @@ class DropdownGen extends StatelessWidget {
     this.iconform,
     this.selectedValue,
     required this.onChanged,
+    this.color,
   });
 
   @override
@@ -23,17 +25,20 @@ class DropdownGen extends StatelessWidget {
     return DropdownButtonFormField<String>(
       value: selectedValue,
       onChanged: onChanged,
-      icon: const Icon(
+      hint: Text(
+        hint,
+        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+          fontWeight: FontWeight.w400,
+          color: color ?? Appcolor.greyLight,
+        ),
+      ),
+      icon: Icon(
         Icons.keyboard_arrow_down_rounded,
-        color: Colors.grey,
+        color: color ?? Appcolor.greyLight,
         size: 24,
-      ), // 🔽 سهم القائمة
+      ),
       decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: Theme.of(
-          context,
-        ).textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.w400),
-
+        // احذف hintText و hintStyle من هون 👇
         suffixIcon: iconform != null
             ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -42,11 +47,14 @@ class DropdownGen extends StatelessWidget {
             : null,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
-          borderSide: BorderSide(color: Appcolor.greyLight, width: 0.5),
+          borderSide: BorderSide(
+            color: color ?? Appcolor.greyLight,
+            width: 0.5,
+          ),
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(15),
-          borderSide: BorderSide(color: Appcolor.greyLight, width: 1),
+          borderSide: BorderSide(color: color ?? Appcolor.greyLight, width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(6),
