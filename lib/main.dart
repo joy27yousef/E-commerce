@@ -19,6 +19,7 @@ void main() async {
     ),
   );
   Initialbinding().dependencies();
+  
   runApp(const MyApp());
 }
 

@@ -8,6 +8,10 @@ class TextFormGen extends StatelessWidget {
   final bool? fillcolor;
   final TextInputType typekey;
   final bool isMessage;
+  final TextEditingController? mycontroller;
+  final String? Function(String?)? valid;
+  final bool? obscureText;
+  final void Function()? onTapicon;
 
   const TextFormGen({
     super.key,
@@ -17,11 +21,18 @@ class TextFormGen extends StatelessWidget {
     this.fillcolor,
     required this.typekey,
     this.isMessage = false,
+    this.mycontroller,
+    this.valid,
+    this.obscureText,
+    this.onTapicon,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      obscureText: obscureText == null || obscureText == false ? false : true,
+      validator: valid,
+      controller: mycontroller,
       keyboardType: typekey,
       cursorColor: Appcolor.mainLight,
       minLines: isMessage ? 6 : 1,
@@ -45,7 +56,11 @@ class TextFormGen extends StatelessWidget {
         suffixIcon: iconform != null
             ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: iconform,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: onTapicon,
+                  child: iconform,
+                ),
               )
             : null,
 
