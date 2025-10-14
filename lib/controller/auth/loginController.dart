@@ -50,12 +50,10 @@ class LoginController extends GetxController {
           error.value = failure;
           state.value = RequestState.error;
 
-          showCustomSnackbar(
-            title: "فشل",
-            message: failure.errorMessage, // دايمًا String الآن
-            icon: Icons.error,
-            backgroundColor: Colors.redAccent,
-            context: context,
+          showOverlayNotification(
+            context,
+            message: failure.errorMessage,
+            icon: Icons.error_outline,
           );
         },
 
@@ -74,23 +72,9 @@ class LoginController extends GetxController {
               value: data['data']['user_id'],
             );
 
+            showOverlayNotification(context, message: "successfully logged in");
             context.goNamed(AppRoutes.homepage);
-            // showCustomSnackbar(
-            //   title: "إلى اللقاء",
-            //   message: data['messages'][0] ?? "تم تسجيل الدخول بنجاح ✅",
-            //   icon: Icons.login_outlined,
-            //   backgroundColor: Appcolor.black,
-            //   context: context,
-            // );
-          } else {
-            showCustomSnackbar(
-              title: "فشل",
-              message: data['messages'] ?? "بيانات غير صحيحة",
-              icon: Icons.error,
-              backgroundColor: Colors.redAccent,
-              context: context,
-            );
-          }
+          } else {}
         },
       );
       update();

@@ -1,3 +1,4 @@
+import 'package:e_commerce/core/cache/cacheHelper.dart';
 import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/view/screen/userProfile/widgets/profileList.dart';
@@ -133,7 +134,11 @@ class ProfileOptions extends StatelessWidget {
               size: 16,
               color: Appcolor.greyLight,
             ),
-            onTap: () {},
+            onTap: () {
+              CacheHelper().removeData(key: 'token');
+              CacheHelper().removeData(key: 'userId');
+              context.goNamed(AppRoutes.login);
+            },
           ),
         ),
       ],
