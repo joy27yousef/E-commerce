@@ -2,7 +2,6 @@ import 'package:e_commerce/controller/auth/loginController.dart';
 import 'package:e_commerce/core/class/apiState.dart';
 import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
-import 'package:e_commerce/core/function/showCustomSnackbar.dart';
 import 'package:e_commerce/view/widgets/boxText.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

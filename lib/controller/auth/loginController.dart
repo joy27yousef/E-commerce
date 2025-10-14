@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:e_commerce/core/api/DioConsumer.dart';
 import 'package:e_commerce/core/cache/cacheHelper.dart';
 import 'package:e_commerce/core/class/apiState.dart';
-import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/core/errors/errorModel.dart';
 import 'package:e_commerce/core/function/showCustomSnackbar.dart';
@@ -58,7 +57,6 @@ class LoginController extends GetxController {
         },
 
         (data) {
-          // user.value = data;
           state.value = RequestState.success;
           if (data['status'] == true) {
             CacheHelper().removeData(key: 'token');
