@@ -1,5 +1,5 @@
 import 'package:e_commerce/core/constant/AppRoutes.dart';
-import 'package:e_commerce/data/remote/static.dart';
+import 'package:e_commerce/data/static.dart';
 import 'package:e_commerce/view/widgets/titleAndViewall.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

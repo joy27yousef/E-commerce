@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:e_commerce/core/api/DioConsumer.dart';
-import 'package:e_commerce/core/cache/cacheHelper.dart';
 import 'package:e_commerce/core/class/apiState.dart';
 import 'package:e_commerce/core/constant/AppRoutes.dart';
 import 'package:e_commerce/core/errors/errorModel.dart';
@@ -43,12 +42,10 @@ class LoginController extends GetxController {
 
       final response = await repo.loginData(email.text, password.text);
       update();
-
       response.fold(
         (failure) {
           error.value = failure;
           state.value = RequestState.error;
-
           showOverlayNotification(
             context,
             message: failure.errorMessage,
@@ -56,20 +53,9 @@ class LoginController extends GetxController {
           );
         },
 
-        (data) {
+        (loginModel) {
           state.value = RequestState.success;
-          if (data['status'] == true) {
-            CacheHelper().removeData(key: 'token');
-            CacheHelper().removeData(key: 'userId');
-            CacheHelper().saveData(
-              key: 'token',
-              value: data['data']['access_token'],
-            );
-            CacheHelper().saveData(
-              key: 'userId',
-              value: data['data']['user_id'],
-            );
-
+          if (loginModel.status) {
             showOverlayNotification(context, message: "successfully logged in");
             context.goNamed(AppRoutes.homepage);
           } else {}

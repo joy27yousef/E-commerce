@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:e_commerce/data/remote/static.dart';
+import 'package:e_commerce/data/static.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

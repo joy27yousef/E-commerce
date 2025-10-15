@@ -4,3 +4,8 @@ class AppEndpoint {
   //auth
   static const String login = '/auth/login';
 }
+
+class ApiKey {
+  static String token = 'token';
+  static String userId = 'userId';
+}

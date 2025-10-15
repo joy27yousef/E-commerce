@@ -1,6 +1,6 @@
 import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/constant/AppImages.dart';
-import 'package:e_commerce/data/remote/static.dart';
+import 'package:e_commerce/data/static.dart';
 import 'package:flutter/material.dart';
 
 class ProductDetails extends StatelessWidget {
