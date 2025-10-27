@@ -1,3 +1,5 @@
+import 'package:e_commerce/core/api/AppEndpoint.dart';
+
 class LoginModel {
   final bool status;
   final LoginDataModel? data;
@@ -13,10 +15,12 @@ class LoginModel {
 
   factory LoginModel.fromJson(Map<String, dynamic> json) {
     return LoginModel(
-      status: json['status'] ?? false,
-      data: json['data'] != null ? LoginDataModel.fromJson(json['data']) : null,
-      messages: List<String>.from(json['messages'] ?? []),
-      code: json['code'] ?? 0,
+      status: json[ApiKey.status] ?? false,
+      data: json[ApiKey.data] != null
+          ? LoginDataModel.fromJson(json[ApiKey.data])
+          : null,
+      messages: List<String>.from(json[ApiKey.messages] ?? []),
+      code: json[ApiKey.code] ?? 0,
     );
   }
 }
@@ -36,10 +40,10 @@ class LoginDataModel {
 
   factory LoginDataModel.fromJson(Map<String, dynamic> json) {
     return LoginDataModel(
-      accessToken: json['access_token'] ?? '',
-      expiresAt: json['expires_at'] ?? '',
-      userId: json['user_id'] ?? 0,
-      userName: json['user_name'] ?? '',
+      accessToken: json[ApiKey.accessToken] ?? '',
+      expiresAt: json[ApiKey.expiresAt] ?? '',
+      userId: json[ApiKey.userId] ?? 0,
+      userName: json[ApiKey.userName] ?? '',
     );
   }
 }

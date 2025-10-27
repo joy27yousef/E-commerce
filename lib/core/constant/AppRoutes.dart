@@ -17,6 +17,8 @@ class AppRoutes {
   static const String homepage = "/Homepage";
   static const String allCategories = "/AllCategories";
   static const String mainCat = "/MainCat";
+  static const String subMainCat = "/SubMainCat";
+  static const String allBrands = "/AllBrands";
   //profile
   static const String profilepage = "/Profilepage";
   static const String editProfile = "/EditProfile";

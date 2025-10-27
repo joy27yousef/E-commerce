@@ -1,5 +1,6 @@
 import 'package:e_commerce/controller/homePageController.dart';
 import 'package:e_commerce/core/constant/AppColor.dart';
+import 'package:e_commerce/data/static.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,7 +17,7 @@ class ScroledRow extends StatelessWidget {
         child: Obx(
           () => Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(controller.scrolePageTitle.length, (i) {
+            children: List.generate(scrolePageTitle.length, (i) {
               final isActive = controller.scroledIndex.value == i;
               return GestureDetector(
                 onTap: () {
@@ -40,7 +41,7 @@ class ScroledRow extends StatelessWidget {
                     Container(
                       margin: const EdgeInsets.symmetric(horizontal: 9),
                       child: Text(
-                        controller.scrolePageTitle[i],
+                        scrolePageTitle[i],
                         style: Theme.of(context).textTheme.titleLarge!.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,

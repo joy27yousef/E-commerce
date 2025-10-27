@@ -13,6 +13,8 @@ import 'package:e_commerce/view/screen/cart/checkout/shippingPage/ShippingPage.d
 import 'package:e_commerce/view/screen/favorites/favoritesPage.dart';
 import 'package:e_commerce/view/screen/home/homePage.dart';
 import 'package:e_commerce/view/screen/home/allcatigory/allCaegories.dart';
+import 'package:e_commerce/view/screen/home/mainCat/subMainCat.dart';
+import 'package:e_commerce/view/screen/home/widgets/allBrands.dart';
 import 'package:e_commerce/view/screen/notification/notificationPage.dart';
 import 'package:e_commerce/view/screen/home/mainCat/mainCat.dart';
 import 'package:e_commerce/view/screen/product/productPage.dart';
@@ -99,16 +101,31 @@ final GoRouter router = GoRouter(
                       rightToLeftPage(MainCat(), state),
                 ),
                 GoRoute(
+                  name: AppRoutes.subMainCat,
+                  path: AppRoutes.subMainCat,
+                  pageBuilder: (context, state) {
+                    final id = state.extra as int;
+                    return rightToLeftPage(SubMainCat(categoryId: id), state);
+                  },
+                ),
+
+                GoRoute(
                   name: AppRoutes.productPage,
                   path: AppRoutes.productPage,
                   pageBuilder: (context, state) =>
                       rightToLeftPage(ProductPage(), state),
                 ),
                 GoRoute(
+                  name: AppRoutes.allBrands,
+                  path: AppRoutes.allBrands,
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(AllBrands(), state),
+                ),
+                GoRoute(
                   name: AppRoutes.allCategories,
                   path: AppRoutes.allCategories,
                   pageBuilder: (context, state) =>
-                      rightToLeftPage(const AllCategories(), state),
+                      rightToLeftPage(AllCategories(), state),
                   routes: [
                     GoRoute(
                       name: 'product',

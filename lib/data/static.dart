@@ -23,3 +23,9 @@ List cartAccepted = [
   Appimages.cart5,
   Appimages.cart6,
 ];
+List<String> scrolePageTitle = [
+  'Categories',
+  'Top Rated',
+  'New Arrival',
+  'Best Selling',
+];

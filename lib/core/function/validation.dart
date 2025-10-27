@@ -48,6 +48,7 @@ class FieldsValidator {
     required String value1,
     required String value2,
     String validMessage = "Passwords don't matching",
+    required String password,
   }) {
     if (value1.trim() != value2.trim() || value1.isEmpty || value2.isEmpty) {
       return validMessage;
@@ -55,8 +56,8 @@ class FieldsValidator {
     return null;
   }
 
-  static String? validateEmpty({required String value}) {
-    if (value.isEmpty) {
+  static String? validateEmpty(String? value) {
+    if (value == null || value.trim().isEmpty) {
       return "This field is required";
     }
     return null;
