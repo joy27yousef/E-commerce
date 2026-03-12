@@ -1,4 +1,4 @@
-import 'package:e_commerce/controller/homePageController.dart';
+import 'package:e_commerce/controller/home/homePageController.dart';
 import 'package:e_commerce/core/api/AppEndpoint.dart';
 import 'package:e_commerce/core/constant/AppColor.dart';
 import 'package:e_commerce/core/function/openLink.dart';

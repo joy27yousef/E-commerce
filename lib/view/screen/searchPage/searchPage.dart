@@ -16,7 +16,9 @@ class SearchPage extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
-        child: ListView(children: [SearchFilter(), Product()]),
+        child: ListView(children: [SearchFilter(),
+        //  Product()
+         ]),
       ),
     );
   }

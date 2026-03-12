@@ -9,6 +9,7 @@ import 'package:e_commerce/data/models/auth/registerModel.dart';
 import 'package:e_commerce/data/models/home/adsSliderModel.dart';
 import 'package:e_commerce/data/models/home/brandsModel.dart';
 import 'package:e_commerce/data/models/home/categoriesModel.dart';
+import 'package:e_commerce/data/models/home/paginatedProductsModel.dart';
 
 class AppRepository {
   final ApiConsumer api;
@@ -105,6 +106,18 @@ class AppRepository {
       final response = await api.get(AppEndpoint.brands);
       final brands = AllBrandsModel.fromJson(response);
       return Right(brands);
+    } on ServerException catch (e) {
+      return Left(e.errModel);
+    } catch (e) {
+      return Left(ErrorModel(status: 500, errorMessage: e.toString()));
+    }
+  }
+  //Paginated Products
+  Future<Either<ErrorModel, PaginatedProductsModel>> paginatedProductsData(String url) async {
+    try {
+      final response = await api.get('${AppEndpoint.products}$url');
+      final products = PaginatedProductsModel.fromJson(response);
+      return Right(products);
     } on ServerException catch (e) {
       return Left(e.errModel);
     } catch (e) {

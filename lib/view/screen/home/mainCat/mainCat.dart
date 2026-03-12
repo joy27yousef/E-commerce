@@ -1,5 +1,4 @@
 import 'package:e_commerce/core/constant/AppColor.dart';
-import 'package:e_commerce/view/screen/home/mainCat/widgets/productinCat.dart';
 import 'package:flutter/material.dart';
 
 class MainCat extends StatelessWidget {
@@ -22,7 +21,6 @@ class MainCat extends StatelessWidget {
             ),
 
             const SizedBox(height: 25),
-            Productincat(),
           ],
         ),
       ),

@@ -19,7 +19,7 @@ class ProductrRelated extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Product(),
+        // Product(),
         const SizedBox(height: 40),
       ],
     );

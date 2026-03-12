@@ -11,6 +11,8 @@ class AppEndpoint {
   static const String adSlider = '/home/ads';
   //brands
   static const String brands = '/home/brands';
+  //Paginated Products
+  static const String products = '/home/products';
 }
 
 class ApiKey {

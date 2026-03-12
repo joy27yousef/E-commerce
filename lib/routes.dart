@@ -15,6 +15,7 @@ import 'package:e_commerce/view/screen/home/homePage.dart';
 import 'package:e_commerce/view/screen/home/allcatigory/allCaegories.dart';
 import 'package:e_commerce/view/screen/home/mainCat/subMainCat.dart';
 import 'package:e_commerce/view/screen/home/widgets/allBrands.dart';
+import 'package:e_commerce/view/screen/home/widgets/allproductPage.dart';
 import 'package:e_commerce/view/screen/notification/notificationPage.dart';
 import 'package:e_commerce/view/screen/home/mainCat/mainCat.dart';
 import 'package:e_commerce/view/screen/product/productPage.dart';
@@ -99,6 +100,12 @@ final GoRouter router = GoRouter(
                   path: AppRoutes.mainCat,
                   pageBuilder: (context, state) =>
                       rightToLeftPage(MainCat(), state),
+                ),
+                GoRoute(
+                  name: AppRoutes.allProductPage,
+                  path: AppRoutes.mainCat,
+                  pageBuilder: (context, state) =>
+                      rightToLeftPage(AllProductPage(), state),
                 ),
                 GoRoute(
                   name: AppRoutes.subMainCat,

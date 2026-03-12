@@ -1,6 +1,6 @@
-import 'package:e_commerce/controller/homePageController.dart'
+import 'package:e_commerce/controller/home/homePageController.dart'
     show HomePageController;
-import 'package:e_commerce/view/screen/home/widgets/allProducts.dart';
+import 'package:e_commerce/view/screen/home/widgets/homePageProducts.dart';
 import 'package:e_commerce/view/screen/home/widgets/banner.dart';
 import 'package:e_commerce/view/screen/home/widgets/brands.dart';
 import 'package:e_commerce/view/screen/home/widgets/categories.dart';
@@ -28,7 +28,7 @@ class HomePage extends StatelessWidget {
                 children: [
                   Categories(key: controller.section1Key),
                   SizedBox(height: 24),
-                  AllProducts(),
+                  HomePageProducts(),
                   Brands(),
                 ],
               ),
